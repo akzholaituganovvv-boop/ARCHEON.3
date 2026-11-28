@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110e">
+<title>ARCHEON — 3D реконструкциялар</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">selectModel('tasmola');
+</script>
+<style>
+:root{--bg:#11110e;--gold:#e9bd68;--gold2:#b88a3f;--muted:#b6aa91;--line:rgba(233,189,104,.28);--text:#f4ead5;--soft:#8f846d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{background:radial-gradient(ellipse at 55% 40%,#292316 0%,#15140f 42%,#0d0d0b 85%)}button,a{font:inherit}
+.top{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(14px,3vw,38px);border-bottom:1px solid var(--line);background:rgba(12,12,10,.78)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--gold);font-weight:850;letter-spacing:.18em;text-decoration:none}.brand-mark{width:34px;height:34px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center}
+.top-title{color:var(--soft);font-size:10px;letter-spacing:.17em;text-transform:uppercase;text-align:center}.back{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:4px;font-size:12px;white-space:nowrap}
+.app{min-height:calc(100vh - 66px);display:grid;grid-template-columns:245px minmax(0,1fr) 260px}.left,.right{min-width:0;background:rgba(15,15,12,.66);padding:20px 17px;overflow:auto}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}
+.label{font-size:10px;letter-spacing:.17em;color:var(--gold2);margin:5px 0 10px}h1{font-family:Georgia,serif;font-size:23px;font-weight:500;margin:0 0 8px}.sub{font-size:11px;color:var(--muted);line-height:1.65;margin-bottom:22px}
+.divider{height:1px;background:var(--line);margin:19px 0}.stage{width:100%;display:flex;align-items:center;gap:10px;padding:10px;margin:4px 0;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--muted);cursor:pointer;text-align:left;font-size:12px}
+.stage:hover,.stage:focus-visible,.stage.active{background:rgba(233,189,104,.08);border-color:var(--line);color:var(--gold)}.num{width:26px;height:26px;flex:0 0 26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:10px;color:var(--gold)}
+.viewer{position:relative;min-width:0;min-height:620px;height:calc(100vh - 66px);background:radial-gradient(circle at 50% 44%,rgba(164,119,39,.13),transparent 42%),linear-gradient(#12120e,#090a08)}
+.viewer-title{position:absolute;top:19px;left:12px;right:12px;z-index:2;text-align:center;pointer-events:none}.viewer-title h2{margin:0 0 6px;font:500 21px Georgia,serif;color:var(--gold)}.viewer-title p{margin:0;font-size:11px;color:var(--muted)}
+.badge{display:inline-block;margin-top:9px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold);background:rgba(15,14,10,.78);font-size:9px;letter-spacing:.1em}
+model-viewer{width:100%;height:100%;min-height:550px;background:transparent;--poster-color:transparent;outline:none}
+.controls{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;padding:8px;border-radius:10px;background:rgba(12,12,9,.91);border:1px solid var(--line);max-width:calc(100% - 24px)}
+.ctrl{min-width:36px;height:34px;border:1px solid rgba(233,189,104,.25);border-radius:5px;background:#1b1912;color:var(--text);cursor:pointer}.ctrl:hover{border-color:var(--gold);color:var(--gold)}.ctrl-text{padding:0 6px;color:var(--muted);font-size:10px;letter-spacing:.04em;white-space:nowrap}
+.info{padding:13px;margin-bottom:13px;background:rgba(25,24,17,.85);border:1px solid var(--line);border-radius:7px}.info h3{margin:0 0 8px;font-size:13px;color:var(--gold)}.info p,.fact{color:var(--muted);font-size:11px;line-height:1.65;margin:0}.fact{padding:8px 0;border-top:1px solid rgba(233,189,104,.13)}
+.arc{display:flex;gap:10px;align-items:center;margin-bottom:14px}.robot{width:43px;height:43px;border-radius:9px;border:1px solid var(--gold2);display:grid;place-items:center;color:var(--gold);font-size:19px}.online{color:#b6c78b;font-size:9px;margin-top:4px}
+.tip{border:1px solid var(--line);border-radius:7px;padding:12px}.tip strong{color:var(--gold);font-size:10px;letter-spacing:.08em}.tip p{color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:0}
+.load-error{display:none;position:absolute;z-index:4;top:115px;left:16px;right:16px;margin:auto;max-width:460px;padding:12px;border:1px solid #a86c43;background:#20170f;color:#f2d7b5;border-radius:6px;font-size:12px;line-height:1.5}
+@media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}.right{display:none}}
+@media(max-width:700px){.top{min-height:60px}.top-title{display:none}.app{display:flex;flex-direction:column}.viewer{order:1;height:65vh;min-height:460px}.left{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible}.viewer-title h2{font-size:18px}.viewer-title p{max-width:300px;margin:auto;line-height:1.5}model-viewer{min-height:460px}.controls{bottom:12px;gap:5px}.ctrl{min-width:33px}.ctrl-text{font-size:9px}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="back" href="explore.html">← Басты бетке</a>
+<a class="brand" href="explore.html"><span class="brand-mark">A</span><span>ARCHEON <span style="color:var(--muted);font-weight:400">3D</span></span></a>
+<div class="top-title">360° · 3D реконструкция</div>
+</header>
+<main class="app">
+<aside class="left">
+<div class="label">ЗЕРТТЕУ НЫСАНЫ</div>
+<h1 id="objectName">Тасмола мәдениеті</h1>
+<div class="sub" id="objectSub">Сарыарқа · Орталық Қазақстан · Ерте темір дәуірі</div>
+<div class="label">РЕКОНСТРУКЦИЯНЫ ТАҢДАУ</div>
+<button class="stage" id="berelBtn" onclick="selectModel('berel')"><span class="num">1</span><span>Берел №11 қорғаны</span></button>
+<button class="stage active" id="tasmolaBtn" onclick="selectModel('tasmola')"><span class="num">2</span><span>Тасмола мәдениеті</span></button>
+<div class="divider"></div>
+<div class="label">КӨРІНІСТЕР</div>
+<button class="stage" onclick="resetCamera()"><span class="num">1</span><span>Толық модель</span></button>
+<button class="stage" onclick="focusCut()"><span class="num">2</span><span>Жақыннан қарау</span></button>
+<button class="stage" onclick="focusTop()"><span class="num">3</span><span>Жоғарыдан қарау</span></button>
+<div class="divider"></div>
+<div class="label">БАСҚАРУ</div>
+<button class="stage" onclick="toggleFullscreen()"><span class="num">⛶</span><span>Толық экран</span></button>
+<p class="sub" style="margin-top:18px">Кеңес: модельді тышқанмен сүйреп айналдыр. Дөңгелекпен жақындатып немесе алыстатуға болады.</p>
+</aside>
+<section class="viewer" id="viewer">
+<div class="viewer-title"><h2 id="viewerTitle">Тасмола мәдениетінің мұртты обасы</h2><p id="viewerDescription">Тасмола мәдениетінің мұртты обаларына арналған оқу реконструкциясы</p><span class="badge">3D MODEL · ARCHEON</span></div>
+<div class="load-error" id="loadError">3D модель жүктелмеді. <b id="fileName">murtty_obasy.glb</b> файлы осы HTML файлымен бір бумада тұрғанын тексер.</div>
+<model-viewer id="mainModel" src="murtty_obasy.glb" alt="Тасмола мәдениетінің мұртты обасының 3D моделі" camera-controls touch-action="pan-y" min-field-of-view="0.2deg">
+<div class="controls">
+<button class="ctrl" onclick="resetCamera()" title="Бастапқы көрініс">↻</button><span class="ctrl-text">360° АЙНАЛДЫРУ</span>
+<button class="ctrl" onclick="zoomOut()" title="Кішірейту">−</button><button class="ctrl" onclick="zoomIn()" title="Үлкейту">+</button>
+<button class="ctrl" onclick="toggleAutoRotate()" title="Автоматты айналдыру">⟳</button><button class="ctrl" onclick="toggleFullscreen()" title="Толық экран">⛶</button>
+</div>
+</section>
+<aside class="right">
+<div class="arc"><div class="robot">✦</div><div><b>ARCHEON</b><div class="online">● 3D ЗЕРТХАНА</div></div></div>
+<div class="info"><h3>Нысан туралы</h3><p id="infoText">Берел қорымындағы №11 қорған — ерте темір дәуірінің маңызды археологиялық ескерткіштерінің бірі.</p></div>
+<div class="info"><h3>Модельде көрсетілген</h3><div id="featureList">
+<div class="fact">▸ <b>Қорған үйіндісі</b> — негізгі топырақ-тас құрылым.</div>
+<div class="fact">▸ <b>Ірі тастар</b> — қорған айналасындағы құрылым элементтері.</div>
+<div class="fact">▸ <b>Бөрене қабырғасы</b> — қимада көрсетілген құрылым.</div>
+<div class="fact">▸ <b>Алтай таулары</b> — артқы ландшафт.</div>
+</div></div>
+<div class="tip"><strong>ARCHEON · ЕСКЕРТПЕ</strong><p>Бұл — оқу мақсатындағы концептуалды 3D реконструкция. Модельдегі бөлшектерді археологиялық деректермен салыстырып қарастырған жөн.</p></div>
+</aside>
+</main>
+<script>
+const model=document.getElementById('mainModel');
+const loadError=document.getElementById('loadError');
+const fileName=document.getElementById('fileName');
+const data={
+berel:{file:'berel_korgan.glb',name:'Берел қорғаны',sub:'Берел қорымы · Шығыс Қазақстан · Ерте темір дәуірі',title:'Берел №11 қорғаны',desc:'Археологиялық деректерге сүйенген концептуалды 3D реконструкция',info:'Берел қорымындағы №11 қорған — ерте темір дәуірінің маңызды археологиялық ескерткіштерінің бірі.',alt:'Берел қорғанының 3D моделі',features:['<b>Қорған үйіндісі</b> — негізгі топырақ-тас құрылым.','<b>Ірі тастар</b> — қорған айналасындағы құрылым элементтері.','<b>Бөрене қабырғасы</b> — қимада көрсетілген құрылым.','<b>Алтай таулары</b> — артқы ландшафт.']},
+tasmola:{file:'murtty_obasy.glb',name:'Тасмола мәдениеті',sub:'Сарыарқа · Орталық Қазақстан · Ерте темір дәуірі',title:'Тасмола мәдениетінің мұртты обасы',desc:'Тасмола мәдениетінің мұртты обаларына арналған оқу реконструкциясы',info:'Модельде Сарыарқа даласындағы тас құрылымды оба мен оның айналасындағы ландшафт көрінісі берілген.',alt:'Тасмола мәдениетінің мұртты обасының 3D моделі',features:['<b>Негізгі оба</b> — таспен көмкерілген жерлеу құрылысы.','<b>Сұр тастар</b> — обаның сыртқы тас қабаты.','<b>Дала ландшафты</b> — Сарыарқа табиғатын бейнелейтін орта.','<b>Мұртты құрылым</b> — модельде көрсетілген тас тізбектер.']}
+};
+let current='tasmola';
+let currentFov=35;
+model.addEventListener('error',()=>{fileName.textContent=data[current].file;loadError.style.display='block';});
+model.addEventListener('load',()=>{loadError.style.display='none';});
+function selectModel(type){
+current=type;const d=data[type];
+document.getElementById('objectName').textContent=d.name;
+document.getElementById('objectSub').textContent=d.sub;
+document.getElementById('viewerTitle').textContent=d.title;
+document.getElementById('viewerDescription').textContent=d.desc;
+document.getElementById('infoText').textContent=d.info;
+document.getElementById('featureList').innerHTML=d.features.map(x=>'<div class="fact">▸ '+x+'</div>').join('');
+document.getElementById('berelBtn').classList.toggle('active',type==='berel');
+document.getElementById('tasmolaBtn').classList.toggle('active',type==='tasmola');
+loadError.style.display='none';fileName.textContent=d.file;model.alt=d.alt;model.src=d.file;
+currentFov=35;model.cameraOrbit='auto';model.fieldOfView=currentFov+'deg';
+}
+function resetCamera(){
+    currentFov=35;
+    model.cameraOrbit='auto';
+    model.fieldOfView=currentFov+'deg';
+    model.jumpCameraToGoal();
+}
+function zoomIn(){
+    const v = parseFloat(model.fieldOfView) || 35;
+    model.fieldOfView = Math.max(0.2, v - 2) + 'deg';
+}
+
+function zoomOut(){
+    const v = parseFloat(model.fieldOfView) || 35;
+    model.fieldOfView = Math.min(80, v + 2) + 'deg';
+}
+function toggleAutoRotate(){model.autoRotate=!model.autoRotate;}
+function focusCut(){model.cameraOrbit=current==='berel'?'90deg 72deg auto':'45deg 65deg auto';}
+function focusTop(){model.cameraOrbit='0deg 10deg auto';}
+async function toggleFullscreen(){const v=document.getElementById('viewer');try{if(!document.fullscreenElement){if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();}else{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}}catch(e){console.warn('Толық экран режимі қолжетімсіз:',e);}}
+selectModel('tasmola');
+</script>
+</body>
+</html>
