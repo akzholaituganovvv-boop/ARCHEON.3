@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тасмола мәдениеті — ARCHEON</title>
+
+<style>
+:root {
+  --bg:#11120f; --panel:#191914; --panel2:#211e17;
+  --gold:#e8c77e; --gold2:#d9b66d; --line:#80663b;
+  --text:#f2e6ce; --muted:#c9bfad;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+.back-row{padding:15px 6%;border-bottom:1px solid var(--line)}
+.back-button{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid var(--gold);border-radius:5px;background:#dfbb70;color:#17140e;font-weight:700;text-decoration:none;transition:.2s}
+.back-button:hover{background:#f0d493;transform:translateX(-2px)}
+.hero{
+  min-height:310px;padding:48px 6%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  background:linear-gradient(90deg,rgba(17,18,15,.94),rgba(17,18,15,.68) 55%,rgba(17,18,15,.2)),url("tasmola.png") center/cover no-repeat;
+  border-bottom:1px solid var(--line)
+}
+.eyebrow{color:var(--gold2);letter-spacing:4px;font-size:12px}
+.hero h1{font: bold clamp(38px,6vw,76px)/1.05 Georgia,serif;color:var(--gold);margin:16px 0}
+.hero p{max-width:700px;color:#e0d8c9;line-height:1.7;margin:0;font-size:16px}
+.layout{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);
+  gap:0;max-width:1600px;margin:0 auto;align-items:stretch;min-height:600px
+}
+.main{min-width:0;padding:38px 5% 55px 6%}
+.menu{min-width:0;padding:34px 6% 40px 25px;border-left:1px solid var(--line);background:rgba(255,255,255,.012)}
+.section-kicker{color:var(--gold2);font-size:12px;letter-spacing:3px}
+#sectionContent{animation:fadeIn .3s ease}
+#sectionContent h2{font: bold clamp(27px,3vw,40px)/1.2 Georgia,serif;color:var(--gold);margin:17px 0 24px}
+#sectionContent h3{color:var(--gold2);font: bold 21px Georgia,serif;margin:28px 0 12px}
+#sectionContent p,#sectionContent li{color:var(--muted);font-size:15px;line-height:1.9}
+#sectionContent ul{padding-left:22px}
+.intro-note{border-left:3px solid var(--gold2);padding:15px 18px;background:linear-gradient(100deg,rgba(217,182,109,.1),transparent);color:var(--muted);line-height:1.8;margin-top:25px}
+.menu h2{font: bold 23px Georgia,serif;color:var(--gold);margin:0 0 8px}
+.menu-intro{font-size:13px;line-height:1.6;color:#a99f8e;margin:0 0 22px}
+.menu-list{display:flex;flex-direction:column;gap:12px}
+.menu-button{
+  display:grid;grid-template-columns:38px minmax(0,1fr) 20px;align-items:center;gap:10px;
+  width:100%;min-height:86px;padding:14px;background:linear-gradient(110deg,#211e16,#141410);
+  border:1px solid #6b512b;border-radius:8px;color:var(--text);text-align:left;cursor:pointer;transition:.22s
+}
+.menu-button:hover,.menu-button:focus-visible{border-color:var(--gold);background:#302719;transform:translateX(-3px);outline:none}
+.menu-button.active{border-color:var(--gold);background:linear-gradient(110deg,#493b27,#30291f);box-shadow:inset 3px 0 var(--gold)}
+.num{color:var(--gold2);font-size:13px;font-weight:bold}
+.menu-button strong{display:block;color:var(--gold);font: bold 17px Georgia,serif;line-height:1.35}
+.menu-button small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+.arrow{color:var(--gold);font-size:22px}
+.content-placeholder{margin-top:26px;padding:18px;border:1px dashed rgba(217,182,109,.35);border-radius:8px;color:#968b78;font-size:13px;line-height:1.7}
+.gallery{max-width:1500px;margin:0 auto;padding:35px 6% 55px;border-top:1px solid var(--line)}
+.gallery h2{text-align:center;color:var(--gold);font: bold 26px Georgia,serif}
+.gallery p{text-align:center;color:var(--muted);font-size:13px}
+.gallery-empty{margin-top:20px;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:8px;color:#a99f8e}
+footer{text-align:center;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .menu{order:-1;border-left:0;border-bottom:1px solid var(--line);padding:25px 6%}
+  .menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main{padding:30px 6% 40px}
+}
+@media(max-width:520px){
+  .hero{min-height:260px;padding:35px 6%}
+  .eyebrow{letter-spacing:2px;font-size:10px}
+  .menu-list{grid-template-columns:1fr}
+  .menu-button{min-height:68px}
+  .gallery{padding:28px 6%}
+}
+
+/* ВИКИПЕДИЯ СТИЛІНДЕГІ СОЛ ЖАҚ МАҚАЛА */
+.wiki-article{max-width:100%;min-height:520px;padding:26px 28px;background:#171813;border:1px solid rgba(217,182,109,.25);border-radius:8px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.wiki-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #4d4028;padding-bottom:14px}
+.wiki-language{font-size:11px;color:#b8a37a;border:1px solid #66532f;padding:5px 9px;border-radius:3px}
+.wiki-article h2{font: bold clamp(30px,3.5vw,43px)/1.2 Georgia,serif;color:var(--gold);margin:25px 0 14px}
+.wiki-article h3{font: bold 21px Georgia,serif;color:var(--gold2);margin:28px 0 12px}
+.wiki-article p{font-size:15px;line-height:1.9;color:var(--muted)}
+.wiki-article .wiki-lead{font-size:17px;color:#e1d4bc}
+.wiki-rule{height:1px;background:linear-gradient(90deg,var(--gold2),transparent);margin:22px 0}
+.wiki-infobox{margin-top:28px;padding:18px;border:1px solid #69542f;background:#211e17;border-radius:6px}
+.wiki-infobox strong{color:var(--gold)}
+.wiki-infobox p{margin-bottom:0;font-size:13px}
+
+/* ҚАЛҚЫМАЛЫ АҚПАРАТ ТЕРЕЗЕСІ */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:2000;padding:24px;background:rgba(0,0,0,.82);align-items:center;justify-content:center}
+.modal-backdrop.show{display:flex}
+.section-modal{width:min(850px,100%);max-height:88vh;overflow:auto;background:#171813;border:1px solid var(--gold2);border-radius:10px;box-shadow:0 24px 80px #000;animation:modalIn .22s ease}
+.modal-header{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 26px;background:#1b1a14;border-bottom:1px solid var(--line)}
+.modal-header h2{margin:10px 0 0;color:var(--gold);font: bold clamp(23px,3vw,32px) Georgia,serif}
+.modal-close{width:38px;height:38px;flex:0 0 38px;border:1px solid #80663b;border-radius:5px;background:#292319;color:var(--gold);font-size:28px;line-height:1;cursor:pointer}
+.modal-close:hover{background:var(--gold);color:#17140e}
+.modal-body{padding:24px 28px 30px}
+.modal-body h3{margin:20px 0 10px;color:var(--gold2);font: bold 20px Georgia,serif}
+.modal-body p,.modal-body li{color:var(--muted);font-size:15px;line-height:1.85}
+.modal-body ul{padding-left:22px}
+.modal-note{padding:14px 16px;margin-top:20px;background:#211e17;border-left:3px solid var(--gold2);color:#c9bfad;line-height:1.7}
+body.modal-open{overflow:hidden}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+ .wiki-article{padding:20px;min-height:400px}
+ .modal-backdrop{padding:10px}
+ .modal-header{padding:17px}
+ .modal-body{padding:18px}
+}
+
+
+.modal-note h3 {
+  color: #e6bd69;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.modal-note p {
+  color: #c5bba8;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  color: #d5c9b4;
+  font-size: 14px;
+}
+
+.history-table th {
+  background: #302719;
+  color: #e6bd69;
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #9b793e;
+}
+
+.history-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #49402e;
+  line-height: 1.6;
+}
+
+.history-table tbody tr:hover {
+  background: #29251d;
+}
+
+.history-table td:first-child {
+  color: #e6bd69;
+  font-weight: bold;
+}
+
+
+.tasmola-map-section {
+  margin-top: 25px;
+  padding: 20px;
+  background: #1b1914;
+  border: 1px solid #51432c;
+  border-radius: 6px;
+}
+
+.tasmola-map-section h3 {
+  color: #e6bd69;
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.tasmola-map-section p {
+  color: #c5bba8;
+  line-height: 1.8;
+}
+
+.kaz-map-container {
+  overflow: hidden;
+  background: #211f19;
+  border: 1px solid #75603b;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.kaz-map-container svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: center;
+  transition: transform .3s ease;
+}
+
+.map-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.map-controls button {
+  width: 40px;
+  height: 38px;
+  background: #302719;
+  color: #e6bd69;
+  border: 1px solid #9b793e;
+  border-radius: 5px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.map-point {
+  cursor: pointer;
+}
+
+.map-point circle {
+  fill: #f4d18b;
+  stroke: #352817;
+  stroke-width: 2;
+}
+
+.map-point:hover circle {
+  fill: white;
+}
+
+.map-point text {
+  fill: #fff0d0;
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.tasmola-info {
+  margin-top: 15px;
+  padding: 16px;
+  background: #29241b;
+  border-left: 3px solid #d5aa5d;
+  color: #e6bd69;
+}
+
+.tasmola-info p {
+  color: #c5bba8;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: #c5bba8;
+  font-size: 13px;
+}
+
+.legend-color {
+  width: 17px;
+  height: 17px;
+  background: #c99a43;
+  border: 1px solid #f0c66f;
+}
+
+
+
+/* WIKIPEDIA МӘТІНІНІҢ ТҰРАҚТЫ ӨЛШЕМІ */
+
+.layout {
+  align-items: stretch;
+  height: 680px;
+  min-height: 680px;
+}
+
+.main {
+  height: 680px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wiki-article {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a58243 #211e17;
+}
+
+/* Төмен сырғыту жолағы */
+.wiki-article::-webkit-scrollbar {
+  width: 9px;
+}
+
+.wiki-article::-webkit-scrollbar-track {
+  background: #211e17;
+}
+
+.wiki-article::-webkit-scrollbar-thumb {
+  background: #a58243;
+  border-radius: 10px;
+}
+
+.wiki-article::-webkit-scrollbar-thumb:hover {
+  background: #e6bd69;
+}
+
+/* Оң жақ мәзірдің биіктігі */
+.menu {
+  height: 680px;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* Телефонға бейімдеу */
+@media (max-width: 850px) {
+  .layout {
+    height: auto;
+    min-height: 0;
+  }
+
+  .main {
+    height: auto;
+    min-height: 500px;
+    overflow: visible;
+  }
+
+  .wiki-article {
+    height: 600px;
+    max-height: 600px;
+    overflow-y: auto;
+  }
+
+  .menu {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+
+
+/* ARCHEON — ФОТОГАЛЕРЕЯ */
+
+.gallery {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 35px 6% 55px;
+  border-top: 1px solid var(--line);
+}
+
+.gallery h2 {
+  text-align: center;
+  color: var(--gold);
+  font: bold 26px Georgia, serif;
+}
+
+.gallery p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* ФОТОГАЛЕРЕЯ */
+.gallery {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 35px 6% 55px;
+  border-top: 1px solid var(--line);
+}
+
+.gallery h2 {
+  text-align: center;
+  color: var(--gold);
+  font: bold 26px Georgia, serif;
+}
+
+.gallery p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gallery .gallery-slider {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 780px !important;
+  max-width: 100% !important;
+  height: 380px !important;
+  margin: 30px auto !important;
+}
+
+.gallery .gallery-photo {
+  width: 650px !important;
+  height: 340px !important;
+  flex: 0 0 650px !important;
+  overflow: hidden;
+  border: 1px solid #725a32;
+  border-radius: 12px;
+}
+
+.gallery .gallery-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.gallery .gallery-arrow.prev,
+.gallery .gallery-arrow.next {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 45px !important;
+  height: 45px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 10 !important;
+  border-radius: 50%;
+  background: transparent;
+  color: #e9c477;
+  border: 1px solid #725a32;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.gallery .gallery-arrow.prev {
+  left: 0 !important;
+}
+
+.gallery .gallery-arrow.next {
+  right: 0 !important;
+}
+
+.gallery .gallery-counter {
+  text-align: center;
+  margin-top: 15px;
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="back-row">
+  <a class="back-button" href="explore.html">← Дәуірлерге оралу</a>
+</div>
+<header class="hero">
+  <span class="eyebrow">ARCHEON · ҚАЗАҚСТАННЫҢ ЕЖЕЛГІ ТАРИХЫ</span>
+  <h1>ТАСМОЛА МӘДЕНИЕТІ</h1>
+  <p>Сарыарқа даласындағы ерте темір дәуірінің археологиялық мұрасы</p>
+</header>
+
+<div class="layout">
+  <main class="main">
+    <article class="wiki-article" id="sectionContent">
+      <div class="wiki-topline">
+        <span class="section-kicker">ARCHEON · ЭНЦИКЛОПЕДИЯЛЫҚ МАҚАЛА</span>
+        <span class="wiki-language">ҚАЗАҚША</span>
+      </div>
+      <h2>Тасмола мәдениеті</h2>
+      <p class="wiki-lead">Тасмола мәдениеті — Қазақстанның Орталық бөлігіндегі ерте темір дәуіріне жататын археологиялық мәдениет.</p>
+      <div class="wiki-rule"></div>
+      <h3>Жалпы сипаттамасы</h3>
+      <p>Тасмола мәдениеті – б.з.б. VII–III ғасырларда Орталық Қазақстан аумағында қалыптасып, дамыған ерте темір дәуірінің археологиялық мәдениеті. Ол сақ тайпаларының тарихымен және материалдық мәдениетімен тығыз байланысты. Мәдениет атауы алғаш зерттелген Тасмола қорымының атымен аталған. Оның негізгі таралған аймағы – Орталық Қазақстандағы Сарыарқа өңірі. Сонымен қатар Тасмола мәдениетінің ескерткіштері Солтүстік Қазақстан аумағынан да табылған. Бұл мәдениетті ғылыми тұрғыдан зерттеуге археолог Ә.Х. Марғұлан үлкен үлес қосты. Ал 1966 жылы археолог М.Қ. Қадырбаев Тасмола мәдениетін жеке археологиялық мәдениет ретінде ғылыми айналымға енгізді. Тасмола мәдениетінің ең басты ерекшеліктерінің бірі – «мұртты обалар» деп аталатын ерекше жерлеу-ғұрыптық құрылыстар. Мұндай обалар бірнеше бөліктен тұрып, үлкен оба, кіші оба және шығысқа қарай созылған тас тізбектерінен құралған. Тас тізбектері сыртқы көрінісі жағынан адамның мұртына ұқсайтындықтан, олар «мұртты обалар» деп аталған. Үлкен обаның астына қайтыс болған адам жерленсе, кіші обаға жылқы сүйектері мен қыш ыдыстар қойылған. Кейбір тас тізбектерінің ұзындығы 60–200 метрге дейін жеткен. Зерттеушілер мұндай құрылыстарды ежелгі тайпалардың діни наным-сенімдерімен, күнге табыну дәстүрімен және жерлеу рәсімдерімен байланыстырады. Тасмола мәдениетінің тұрғындары негізінен көшпелі және жартылай көшпелі мал шаруашылығымен айналысқан. Әсіресе жылқы мен қой өсіру маңызды орын алған. Сонымен қатар олар металл өңдеу ісін жақсы меңгеріп, қола мен темірден түрлі еңбек құралдарын, қару-жарақтар және әшекей бұйымдар жасаған. Археологиялық қазбалар барысында жебе ұштары, қанжарлар, ат әбзелдері, қыш ыдыстар мен түрлі әшекейлер табылған. Табылған заттардан сақ дәуіріне тән аң стиліндегі өнердің белгілері байқалады. Бұл өнерде бұғы, арқар, барыс және басқа да жануарлардың бейнелері кеңінен қолданылған. Тасмола мәдениетінің ескерткіштері ежелгі тайпалардың дүниетанымы, шаруашылығы, қоғамдық құрылысы мен жерлеу дәстүрлері туралы маңызды мәлімет береді. Бұл мәдениет Қазақстан аумағындағы ерте темір дәуірі қоғамының әлеуметтік және рухани дамуын зерттеуде ерекше маңызға ие. Сондықтан Тасмола мәдениеті Қазақстанның ежелгі тарихы мен археологиялық мұрасының құнды бөлігі болып саналады.1. Тасмола мәдениетінің даму кезеңдері
+Археологтардың зерттеулеріне сәйкес, Тасмола мәдениетінің даму тарихы бірнеше хронологиялық кезеңге бөлінеді. Бірінші кезең б.з.б. VII–VI ғасырларды қамтиды және бұл уақытта жерлеу дәстүрлерінде жылқыны адаммен бірге жерлеу ғұрпы кездеседі. Екінші кезең б.з.б. V–IV ғасырларға жатады. Бұл кезеңде жерлеу заттары мен ат әбзелдерінің түрлерінде өзгерістер байқалады. Үшінші кезең б.з.б. III–I ғасырларды қамтиды және Қорғантас кезеңі деп аталады. Бұл уақытта жерлеу құрылыстарының пішіні мен жерлеу дәстүрлерінде жаңа ерекшеліктер пайда болды. 
+kk.encyclopedia.kz+1
+
+2. Археологиялық ескерткіштері
+Тасмола мәдениетіне жататын маңызды археологиялық ескерткіштерге Тасмола, Қарамұрын, Нұрмамбет, Талды-2 және басқа да қорымдар жатады. Тасмола-1, Тасмола-2 қорымдары Павлодар облысындағы Шідерті өзені маңында орналасқан. Қарағанды облысының Қарқаралы ауданындағы Талды-2 қорымы да маңызды археологиялық нысандардың бірі болып саналады. Бұл ескерткіштерден әртүрлі көлемдегі обалар, тас қоршаулар және жерлеу орындары анықталған. Археологиялық қазбалар ежелгі тайпалардың тұрмыс-тіршілігі мен жерлеу мәдениетін тереңірек түсінуге мүмкіндік береді. 
+Archaeology.kz+1
+
+3. Қоныстары мен тұрмыс-тіршілігі
+Тасмола мәдениетін зерттеу барысында тек жерлеу орындары ғана емес, ежелгі қоныстар да анықталған. Қарқаралы өңірінен Едірей, Керегетас, Сарыбұйрат және Қызылсүйір сияқты қоныстар табылған. Сонымен қатар Сілеті өзені маңынан Тасқора-1 және Тасқора-2 қоныстары белгілі болды. Бұл жаңалықтар Тасмола мәдениетін қалдырған тайпалардың тұрақты мекендері де болғанын көрсетеді. Қоныстарды зерттеу арқылы олардың баспаналары, шаруашылық қызметі және табиғи ортамен байланысы туралы мәліметтер алуға болады. 
+«Қазақстан тарихы» порталы+1
+
+4. Қолөнері және металл өңдеу
+Тасмола мәдениеті кезінде металл өңдеу ісі жақсы дамыды. Археологиялық олжалар арасынан қола айналар, жебе ұштары, қанжарлар, ат әбзелдері және түрлі әшекей бұйымдар табылған. Қолөнершілер металды өңдеп, күнделікті тұрмысқа және әскери қажеттіліктерге арналған бұйымдар жасаған. Сонымен қатар қыш ыдыстар дайындау ісі де кең таралған. Табылған бұйымдар сол кезеңдегі адамдардың технологиялық дағдылары мен көркемдік талғамының жоғары болғанын көрсетеді. 
+«Қазақстан тарихы» порталы+1
+
+5. Мәдениеттің зерттелу тарихы
+Тасмола мәдениетін зерттеу жұмыстары XX ғасырдың ортасында қарқынды жүргізіле бастады. 1946 жылдан бастап Ә.Х. Марғұлан жетекшілік еткен Орталық Қазақстан археологиялық экспедициясы көптеген ескерткіштерге зерттеу жүргізді. Кейін бұл жұмыстарды М.Қ. Қадырбаев жалғастырды. 1959–1963 жылдары ол Тасмола, Қарамұрын және Нұрмамбет қорымдарында археологиялық қазба жұмыстарын жүргізді. 1966 жылы М.Қ. Қадырбаев Тасмола мәдениетін жеке археологиялық мәдениет ретінде ғылыми тұрғыдан негіздеді. Қазіргі уақытта да археологтар Сарыарқа аумағындағы ескерткіштерді зерттеуді жалғастырып келеді.</p>
+      <p>Бұл үлкен ақпараттық аймақты энциклопедиялық мақала сияқты пайдалануға болады. Негізгі мәтінді, суреттерді, карталарды және дереккөздерді осы жерге орналастыра аласың.</p>
+      <div class="wiki-infobox">
+        <strong>Мақала бөлімдері</strong>
+        <p>Оң жақтағы төрт тақырыпты басқанда, сол тақырыпқа арналған жеке қалқымалы терезе ашылады.</p>
+      </div>
+    </article>
+  </main>
+
+  <aside class="menu">
+    <h2>Зерттеу бөлімдері</h2>
+    <p class="menu-intro">Тақырыпты таңдап, мәліметтермен танысыңыз</p>
+    <div class="menu-list">
+      <button class="menu-button active" data-section="murt" type="button">
+        <span class="num">01</span><span><strong>Мұртты обалар</strong><small>Құрылысы мен ерекшеліктері</small></span><span class="arrow">↗</span>
+      </button>
+      <button class="menu-button" data-section="regions" type="button">
+        <span class="num">02</span><span><strong>Таралған аймақтары</strong><small>Географиясы мен ескерткіштері</small></span><span class="arrow">↗</span>
+      </button>
+      <button class="menu-button" data-section="economy" type="button">
+        <span class="num">03</span><span><strong>Шаруашылықтары</strong><small>Тұрмыс-тіршілігі мен кәсібі</small></span><span class="arrow">↗</span>
+      </button>
+      <button class="menu-button" data-section="history" type="button">
+        <span class="num">04</span><span><strong>Зерттелу тарихы</strong><small>Ғалымдар мен археологиялық зерттеулер</small></span><span class="arrow">↗</span>
+      </button>
+    </div>
+  </aside>
+</div>
+
+
+<section class="gallery">
+  <h2>Фотогалерея</h2>
+  <p>Тасмола мәдениетінің археологиялық мұралары</p>
+
+  <div class="gallery-slider">
+
+    <button class="gallery-arrow prev" onclick="changePhoto(-1)">
+      &#10094;
+    </button>
+
+    <div class="gallery-photo">
+  <img id="galleryImage" src="tasmola.png"
+       alt="Тасмола мәдениеті">
+</div>
+    </div>
+
+    <button class="gallery-arrow next" onclick="changePhoto(1)">
+      &#10095;
+    </button>
+
+  </div>
+
+  <div class="gallery-counter" id="galleryCounter">
+    1 / 4
+  </div>
+</section>
+
+
+<!-- БӨЛІМДЕРГЕ АРНАЛҒАН ҚАЛҚЫМАЛЫ ТЕРЕЗЕ -->
+<div class="modal-backdrop" id="sectionModal" aria-hidden="true">
+  <div class="section-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div>
+        <span class="section-kicker" id="modalKicker">БӨЛІМ</span>
+        <h2 id="modalTitle">Тақырып</h2>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Жабу">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>© 2026 ARCHEON — Қазақстанның ежелгі тарихы</footer>
+
+<script>
+const sectionData = {
+  murt: {
+    label: "01 / МҰРТТЫ ОБАЛАР",
+    title: "Мұртты обалар",
+    body: `
+      <p>«Мұртты» обалар – Тасмола археологиялық мәдениетінің ең ерекше әрі бірегей ескерткіштерінің бірі. Олар б.з.б. VII–III ғасырларда Орталық Қазақстан аумағын мекендеген сақ тайпаларының дүниетанымы мен діни наным-сенімдерін бейнелейтін күрделі ғұрыптық кешендер болып саналады. «Мұртты оба» атауы құрылыстың шығысқа қарай созылған тас тізбектерінің сыртқы көрінісі адамның мұртына ұқсас болуына байланысты қалыптасқан. Мұндай ескерткіштер негізінен Сарыарқа даласында, әсіресе Қарағанды, Павлодар және Ақмола өңірлерінде кездеседі. Қазақстан аумағында мұртты обалардың 300-ден астам ескерткіші анықталғаны туралы деректер бар. Құрылымдық жағынан олар негізгі үлкен оба, қосымша кіші оба және екі жаққа созылған тас тізбектерінен тұрады. Үлкен оба көбінесе дөңгелек немесе сопақша пішінде салынып, оның астына арнайы қазылған қабір шұңқырына қайтыс болған адам жерленген. Қабірдің тереңдігі кейбір жағдайларда екі метрге дейін жеткен. Кіші оба негізгі обаның шығыс жағында орналасып, оған жылқы сүйектері мен қыш ыдыстар қойылған. Кейбір кешендерде бірнеше кіші оба кездеседі. Мұртты обалардың ең ерекше бөлігі – шығысқа қарай бағытталған екі тас тізбегі. Олар бір-біріне параллель немесе жартылай доға тәрізді орналасып, алыстан қарағанда мұрт пішінін қалыптастырады.</p>
+      <h3>Құрылысы мен ерекшеліктері</h3>
+      <p>Тас тізбектерінің ұзындығы әдетте 20–200 метр аралығында болған, ал кейбір ерекше ескерткіштерде бұдан да ұзын өлшемдер кездеседі. Олардың ені көбінесе 1,5–2 метр шамасында болған. Тізбектер ұсақ және орташа көлемдегі тастарды белгілі бір тәртіппен орналастыру арқылы жасалған. Құрылыс материалдары ретінде негізінен жергілікті табиғи тастар пайдаланылған. Кейбір обалардың орталық бөлігінде тас үйінділері мен арнайы қоршаулар да кездеседі. Мұртты обалардың барлығы бірдей құрылымда салынбаған, археологтар олардың бірнеше құрылымдық түрін анықтаған. Бір нұсқасында үлкен және кіші обалар бір-біріне жақын орналасса, екінші нұсқасында олардың арасында белгілі бір қашықтық сақталған. Кейбір кешендерде тас тізбектері түзу бағытта созылса, басқаларында доға тәрізді иіліп орналасқан. Зерттеушілер бұл құрылыстардың күнге табыну дәстүрімен және аспан денелерін бақылаумен байланысты болуы мүмкін екенін айтады. Шығыс бағытының таңдалуы күннің шығуымен байланыстырылады. Мұртты обалар тек жерлеу орны ғана емес, сонымен қатар ежелгі тайпалардың діни-ғұрыптық рәсімдері өткізілген орындар болуы ықтимал. Олардың құрылысы сақ қоғамындағы дүниетанымның, сәулеттік тәжірибенің және тас өңдеу дәстүрінің дамығанын көрсетеді. Сондықтан мұртты обалар Қазақстанның ежелгі тарихындағы ерекше археологиялық мұралардың бірі болып табылады.</p>
+      <div class="modal-note">Мәтіннің орнына немесе мәтінмен бірге сурет, сызба және реконструкция қосуға болады.</div
+    `
+  },
+  regions: {
+    label: "02 / ТАРАЛҒАН АЙМАҚТАРЫ",
+    title: "Таралған аймақтары",
+    body: `
+      <p>Тасмола мәдениеті – Қазақстанның ерте темір дәуіріндегі маңызды археологиялық мәдениеттерінің бірі. Оның негізгі таралған аумағы Орталық Қазақстандағы Сарыарқа даласын қамтиды. Бұл мәдениеттің ескерткіштері кең байтақ далалық аймақтарда, өзен аңғарларында, тау бөктерлерінде және табиғи су көздеріне жақын жерлерде орналасқан. Тасмола мәдениетінің географиялық таралуы батысында Торғай даласынан басталып, шығысында Ертіс өзеніне дейінгі аумақты қамтыған. Солтүстігінде Солтүстік Қазақстан далаларына, оңтүстігінде Балқаш көлі маңындағы өңірлерге дейін жеткен. Негізгі археологиялық ескерткіштер қазіргі Қарағанды, Павлодар, Ақмола және іргелес облыстардың аумағынан табылған. Әсіресе Қарқаралы, Баянауыл, Ұлытау, Екібастұз, Ақтоғай және Шет аудандары Тасмола мәдениетінің археологиялық мұралары шоғырланған маңызды аймақтар болып саналады.
+
+Тасмола мәдениетінің алғашқы зерттелген ескерткіштері Павлодар облысындағы Шідерті өзені бойынан табылған. Осы өңірде орналасқан Тасмола қорымдары мәдениеттің атауына негіз болды. Тасмола-1, Тасмола-2 және басқа да қорымдардан ерте темір дәуіріне тән жерлеу құрылыстары, тас үйінділер мен ғұрыптық нысандар анықталған. Шідерті өзені маңы ежелгі тайпалардың өмір сүруіне қолайлы табиғи орта болған. Мұнда су көздерінің, жайылымдық жерлердің және табиғи ресурстардың болуы мал шаруашылығының дамуына мүмкіндік берген. Сонымен қатар осы өңірден Қарамұрын және Нұрмамбет қорымдары сияқты маңызды археологиялық ескерткіштер белгілі. Қарамұрын қорымдары өздерінің жерлеу құрылыстары мен археологиялық олжалары арқылы ерекшеленеді. Ал Нұрмамбет қорымдары Тасмола мәдениетінің жерлеу дәстүрлерін зерттеуде маңызды орын алады. Бұл ескерткіштерден табылған материалдар ежелгі тұрғындардың дүниетанымы, тұрмысы және ғұрыптық рәсімдері туралы мәлімет береді.
+
+Тасмола мәдениетінің маңызды археологиялық аймақтарының бірі – Қарағанды облысындағы Қарқаралы өңірі. Бұл аумақ өзінің таулы ландшафтымен, табиғи аңғарларымен және ежелгі қорымдарымен ерекшеленеді. Қарқаралы маңындағы археологиялық ескерткіштердің бірі – Талды-2 қорымы. Ол Сарыарқаның ерте темір дәуіріндегі археологиялық мұраларын зерттеуде ерекше маңызға ие. Талды-2 қорымынан әртүрлі жерлеу құрылыстары мен көптеген археологиялық бұйымдар табылған. Сонымен қатар Қарқаралы өңірінен ежелгі тайпалардың шаруашылығы мен материалдық мәдениетін сипаттайтын заттар анықталған. Бұл аймақтың табиғи жағдайы мал шаруашылығымен айналысқан тайпалардың қоныстануына қолайлы болған. Таулы және жазық жерлердің қатар орналасуы маусымдық жайылымдарды пайдалануға мүмкіндік берген.</p>
+      <h3>Археологиялық ескерткіштер</h3>
+      <p>Баянауыл өңірі де Сарыарқаның шығыс бөлігіндегі маңызды археологиялық аймақтардың бірі болып табылады. Бұл аумақта таулар, көлдер, өзендер және кең жайылымдық жерлер орналасқан. Табиғи ортаның қолайлылығы ежелгі тайпалардың шаруашылық өміріне әсер еткен. Баянауыл маңындағы археологиялық ескерткіштер ерте темір дәуіріндегі халықтардың қоныстану ерекшеліктерін зерттеуге мүмкіндік береді. Ұлытау өңірі де Тасмола мәдениетінің кең тарихи-географиялық ортасымен байланысты зерттелетін аймақтардың қатарына жатады. Ұлытау мен оған жақын далалық аумақтарда әртүрлі кезеңдерге жататын қорымдар мен археологиялық нысандар кездеседі. Бұл өңірлер Орталық Қазақстанның ежелгі тарихын зерттеуде маңызды дерек көзі болып саналады.
+
+Тасмола мәдениетінің ескерткіштері Ақтоғай және Шет аудандарының аумағында да кездеседі. Бұл аудандар Орталық Қазақстанның кең далалық бөлігін алып жатыр. Мұнда ежелгі адамдардың жерлеу орындары, тас құрылыстары және басқа да археологиялық нысандар сақталған. Кейбір ескерткіштер өзен аңғарлары мен су көздеріне жақын орналасса, басқалары биіктеу төбелер мен ашық далалық кеңістіктерден анықталған. Мұндай орналасу ерекшеліктері ежелгі тайпалардың табиғи ортаны тиімді пайдаланғанын көрсетеді. Археологиялық ескерткіштердің географиялық орналасуын зерттеу арқылы олардың шаруашылық бағыттарын, қоныстану аумақтарын және өзара байланыстарын анықтауға болады.
+
+Тасмола мәдениетінің таралу аймағы ежелгі тайпалардың көшпелі және жартылай көшпелі өмір салтымен тығыз байланысты болды. Олар малға жайлы жайылымдарды, су көздерін және табиғи қорғаныс мүмкіндіктері бар жерлерді пайдаланған. Кең далалық аумақтар жылқы, қой және ірі қара өсіруге қолайлы жағдай қалыптастырды. Өзен аңғарлары мен тау бөктерлері маусымдық қоныстар ретінде пайдаланылуы мүмкін. Археологиялық ескерткіштердің бір-бірінен алыс орналасуы бұл мәдениетті қалдырған тайпалардың кең аумақты игергенін көрсетеді. Сонымен қатар әртүрлі өңірлерден табылған ұқсас жерлеу құрылыстары мен бұйымдар олардың арасында мәдени байланыстар болғанын аңғартады.</p>
+      
+<section class="tasmola-map-section">
+  <h3>Тасмола мәдениетінің таралу картасы</h3>
+
+  <p>
+    Тасмола мәдениетінің негізгі таралу орталығы –
+    Орталық Қазақстандағы Сарыарқа өңірі.
+    Картада негізгі аймақ алтын түспен белгіленген.
+  </p>
+
+  <div class="map-controls">
+    <button type="button" data-map-zoom="in">+</button>
+    <button type="button" data-map-zoom="out">−</button>
+    <button type="button" data-map-zoom="reset">↺</button>
+  </div>
+
+  <div class="kaz-map-container">
+    <svg id="tasmolaMap"
+      viewBox="0 0 800 490"
+      xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <pattern id="goldPattern"
+          width="8" height="8"
+          patternUnits="userSpaceOnUse">
+          <path d="M0 8 L8 0"
+            stroke="#d7a94e" opacity=".3"/>
+        </pattern>
+      </defs>
+
+      <!-- Қазақстан аумағы -->
+      <path
+        d="M80 135 L145 85 L235 92 L300 65
+        L390 80 L470 55 L550 90 L630 82
+        L710 130 L735 190 L700 240 L725 295
+        L670 340 L625 390 L550 400 L480 435
+        L400 410 L335 440 L260 410 L210 365
+        L150 350 L110 290 L70 235 L90 185 Z"
+        fill="#29271f"
+        stroke="#c49a50"
+        stroke-width="2.5"/>
+
+      <!-- Тасмола таралған аймақ -->
+      <path
+        d="M290 155 L365 125 L455 140
+        L520 160 L565 205 L550 255
+        L490 295 L420 310 L350 285
+        L295 250 L270 205 Z"
+        fill="#c99a43"
+        stroke="#f0c66f"
+        stroke-width="2"/>
+
+      <path
+        d="M290 155 L365 125 L455 140
+        L520 160 L565 205 L550 255
+        L490 295 L420 310 L350 285
+        L295 250 L270 205 Z"
+        fill="url(#goldPattern)"/>
+
+      <!-- Аймақ атаулары -->
+      <g fill="#e4d4b5"
+        font-size="15"
+        font-family="Arial"
+        text-anchor="middle">
+        <text x="190" y="145">Батыс Қазақстан</text>
+        <text x="600" y="125">Шығыс Қазақстан</text>
+        <text x="390" y="370">Оңтүстік Қазақстан</text>
+      </g>
+
+      <!-- Сарыарқа -->
+      <text x="420" y="205"
+        fill="#211a10"
+        font-size="23"
+        font-weight="bold"
+        text-anchor="middle">САРЫАРҚА</text>
+
+      <text x="420" y="230"
+        fill="#211a10"
+        font-size="13"
+        text-anchor="middle">Тасмола мәдениеті</text>
+
+      <!-- Археологиялық аймақтар -->
+      <g class="map-point" data-map-place="Қарағанды">
+        <circle cx="405" cy="265" r="8"/>
+        <text x="405" y="287">Қарағанды</text>
+      </g>
+
+      <g class="map-point" data-map-place="Павлодар">
+        <circle cx="485" cy="145" r="8"/>
+        <text x="485" y="125">Павлодар</text>
+      </g>
+
+      <g class="map-point" data-map-place="Ақмола">
+        <circle cx="350" cy="170" r="8"/>
+        <text x="350" y="150">Ақмола</text>
+      </g>
+
+      <g class="map-point" data-map-place="Қарқаралы">
+        <circle cx="475" cy="250" r="8"/>
+        <text x="500" y="270">Қарқаралы</text>
+      </g>
+
+      <!-- Солтүстік бағыт -->
+      <g transform="translate(730 75)">
+        <path d="M0 35 L12 0 L24 35 L12 27 Z"
+          fill="#e5bb68"/>
+        <text x="12" y="52"
+          text-anchor="middle"
+          fill="#e5bb68"
+          font-size="14">N</text>
+      </g>
+
+    </svg>
+  </div>
+
+  <div id="tasmolaInfo" class="tasmola-info">
+    <strong>Тасмола мәдениеті</strong>
+    <p>Картадағы нүктелерді басып, аймақ туралы ақпарат алыңыз.</p>
+  </div>
+
+  <div class="map-legend">
+    <span class="legend-color"></span>
+    <span>Тасмола мәдениетінің негізгі таралу аймағы</span>
+  </div>
+</section>
+
+    `
+  },
+  economy: {
+    label: "03 / ШАРУАШЫЛЫҚТАРЫ",
+    title: "Шаруашылықтары",
+    body: `
+      <p>Тасмола мәдениетін қалыптастырған тайпалардың шаруашылығы негізінен көшпелі және жартылай көшпелі мал шаруашылығына негізделді. Б.з.б. VII–III ғасырларда Орталық Қазақстанның табиғи-географиялық жағдайы халықтың шаруашылық бағытына тікелей әсер етті. Сарыарқаның кең далалары, шөбі мол жайылымдары, өзен аңғарлары мен тау бөктерлері мал өсіруге қолайлы жағдай қалыптастырды. Ежелгі тұрғындар табиғат ерекшеліктерін тиімді пайдаланып, жыл мезгілдеріне қарай қоныстарын ауыстырып отырған. Олар малды жыл бойы бір жерде ұстамай, жазғы және қысқы жайылымдарға көшіп отырған. Мұндай шаруашылық жүйесі көшпелі өмір салтының қалыптасуына ықпал етті. Мал шаруашылығы тұрғындардың азық-түлікке, киім-кешекке және көлікке деген қажеттіліктерін қамтамасыз етті. Сонымен қатар мал өнімдері айырбас саудада да маңызды рөл атқарды.
+
+Мал шаруашылығында жылқы ерекше орын алды. Жылқы көлік құралы ретінде пайдаланылып қана қоймай, әскери жорықтарда, аңшылықта және күнделікті тұрмыста үлкен маңызға ие болды. Сонымен қатар қой мен ешкі өсіру кең таралды. Қойдан ет, сүт және жүн алынса, оның терісі мен жүні киім және тұрмыстық бұйымдар жасауға пайдаланылды. Ірі қара мал да өсіріліп, тұрғындарды ет және сүт өнімдерімен қамтамасыз етті. Мал шаруашылығының осындай түрлері табиғи жағдайларға бейімделген күрделі экономикалық жүйенің қалыптасуына ықпал етті.
+
+Тасмола тайпаларының шаруашылығында егіншілік те қосымша сала ретінде дамыған. Археологиялық қазбалар кезінде табылған тас кетпендер, дәнүккіштер және басқа да еңбек құралдары жер өңдеу ісінің болғанын дәлелдейді. Зерттеушілердің пікірінше, егіншілік негізінен тұрақты немесе маусымдық қоныстардың маңында жүргізілген. Ежелгі тұрғындар дәнді дақылдарды өңдеп, күнделікті тағам дайындау үшін пайдаланған. Ғылыми зерттеулерде Тасмола мәдениеті тұрғындарының тары тұтынғанын көрсететін изотоптық деректер де келтіріледі. Егіншілік мал шаруашылығын толықтырып, халықтың азық-түлік қорын қамтамасыз етуге көмектескен. Дегенмен егіншілік негізгі шаруашылық саласы емес, қосалқы кәсіп болған деп есептеледі.</p>
+      <h3>Шаруашылық түрлері</h3>
+      <p>Тасмола мәдениеті кезеңінде қолөнер мен металл өңдеу ісі де жоғары деңгейде дамыды. Ежелгі шеберлер қола мен темірді пайдаланып, әртүрлі тұрмыстық және сәндік бұйымдар жасаған. Металл өңдеу арқылы еңбек құралдары, ат әбзелдерінің бөлшектері, әшекейлер және басқа да қажетті заттар өндірілген. Археологиялық ескерткіштерден табылған металл бұйымдар ежелгі тұрғындардың металлургия саласындағы тәжірибесін көрсетеді. Әсіресе қола құю, металды соғу және бұйымдардың бетін өңдеу тәсілдері маңызды орын алған. Зергерлік өнер де дамып, шеберлер түрлі әшекей заттар дайындаған. Олардың арасында сәндік элементтер мен жануарлар бейнесінде жасалған бұйымдар кездеседі. Аң стилі Тасмола мәдениетінің көркемдік өнеріндегі маңызды бағыттардың бірі болды. Бұл стильде бұғы, арқар, жыртқыш аңдар мен құстардың бейнелері қолданылған.
+
+Қыш ыдыс жасау да тұрғындардың күнделікті өміріндегі маңызды кәсіптердің бірі болды. Археологиялық қазбалар барысында әртүрлі көлемдегі қыш ыдыстардың сынықтары мен бүтін үлгілері табылған. Олардың ішінде тікбүйірлі және бүйірі дөңгеленген ыдыстар кездеседі. Қыш бұйымдар тағам сақтауға, дайындауға және тұрмыстық қажеттіліктерге пайдаланылған. Ыдыстардың кейбірі қарапайым геометриялық өрнектермен безендірілген. Сонымен қатар тас өңдеу, сүйек пен теріні пайдалану сияқты қолөнер түрлері де тұрғындардың тұрмысында белгілі бір орын алған. Мал шаруашылығының дамуы тері, жүн және сүйек сияқты табиғи материалдарды кеңінен пайдалануға мүмкіндік берген.</p>
+      
+<div class="modal-note">
+  <h3>Тасмола мәдениетінің шаруашылық жүйесі</h3>
+  <p>Ежелгі тайпалардың негізгі шаруашылық бағыттары мен олардың ерекшеліктері.</p>
+
+  <div class="table-scroll">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Шаруашылық түрі</th>
+          <th>Ерекшеліктері</th>
+          <th>Құралдары мен өнімдері</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>Мал шаруашылығы</td>
+          <td>Көшпелі және жартылай көшпелі мал өсіру.</td>
+          <td>Жылқы, қой, ешкі, ірі қара.</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td>Егіншілік</td>
+          <td>Жер өңдеу, дәнді дақылдарды өсіру.</td>
+          <td>Тас кетпен, дәнүккіш.</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td>Металл өңдеу</td>
+          <td>Қола мен темірден бұйымдар жасау.</td>
+          <td>Қанжар, жебе ұшы, еңбек құралдары.</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td>Зергерлік өнер</td>
+          <td>Сәндік және әшекей бұйымдар дайындау.</td>
+          <td>Моншақ, сырға, әшекейлер.</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td>Қыш ыдыс жасау</td>
+          <td>Тұрмыстық ыдыстарды дайындау.</td>
+          <td>Құмыра, тостаған, қыш ыдыстар.</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td>Тері және жүн өңдеу</td>
+          <td>Киім және тұрмыстық бұйымдар жасау.</td>
+          <td>Тері, жүн, киім-кешек.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    `
+  },
+  history: {
+    label: "04 / ЗЕРТТЕЛУ ТАРИХЫ",
+    title: "Зерттелу тарихы",
+    body: `
+      <pТасмола мәдениетінің зерттелу тарихы Қазақстан археологиясының қалыптасуы мен дамуымен тығыз байланысты. Бұл мәдениет Орталық Қазақстан аумағындағы ерте темір дәуірі тайпаларының тарихын, шаруашылығын, дүниетанымын және жерлеу дәстүрлерін зерттеуде ерекше орын алады. Тасмола мәдениетінің археологиялық ескерткіштеріне ғылыми қызығушылық XX ғасырдың ортасында арта бастады. Осы кезеңде Орталық Қазақстан аумағында археологиялық барлау және қазба жұмыстары жүйелі түрде жүргізілді. Зерттеулердің негізгі мақсаты ежелгі қорымдарды, обаларды, қоныстарды және басқа да тарихи ескерткіштерді анықтау, олардың мерзімін белгілеу және тарихи маңызын ашу болды.
+
+Ғылыми зерттеулердің алғашқы кезеңі 1946–1959 жылдарды қамтиды. Бұл уақытта академик Ә.Х. Марғұлан жетекшілік еткен Орталық Қазақстан археологиялық экспедициясы жұмыс жүргізді. Экспедиция құрамында М.Қ. Қадырбаев және басқа да зерттеушілер болды. Археологтар Ұлытау, Шет, Ақтоғай өңірлеріндегі Тоғызбайкөл, Қарабие, Қарасай, Қанаттас, Толағай, Елшібек және Киіксу сияқты қорымдарды зерттеді. Қазба жұмыстары барысында ежелгі жерлеу орындары, тас құрылыстар, қыш ыдыстар және түрлі тұрмыстық бұйымдар анықталды. Зерттеушілер әсіресе қарапайым обалардан өзгеше құрылысы бар «мұртты обаларға» ерекше назар аударды. Осы ескерткіштердің табылуы Орталық Қазақстан аумағында бұрын белгісіз болған жеке археологиялық мәдениеттің өмір сүргенін болжауға мүмкіндік берді. 
+kk.encyclopedia.kz+1
+
+
+Тасмола мәдениетін зерттеудің екінші кезеңі 1958–1968 жылдарды қамтиды. Бұл кезеңде археологиялық жұмыстар Қарқаралы, Балқаш және Шідерті өңірлерінде кеңінен жүргізілді. 1957 жылдан бастап М.Қ. Қадырбаев Орталық Қазақстан археологиялық экспедициясының құрамында ерте темір дәуірі ескерткіштерін зерттейтін арнайы топты басқарды. 1959–1963 жылдары оның жетекшілігімен Павлодар облысындағы Екібастұз ауданы, Шідерті өзені бойында орналасқан Тасмола-1, Тасмола-2, Тасмола-3, Тасмола-5, Тасмола-6, Қарамұрын-1, Қарамұрын-2, Нұрмамбет-1, Нұрмамбет-2 және Нұрмамбет-4 қорымдары зерттелді. Осы қазба жұмыстары кезінде 60-тан астам жерлеу құрылысына қатысты материалдар жиналды. Археологтар қабірлердің құрылысын, жерлеу рәсімдерін, табылған заттарды және олардың өзара байланысын салыстырмалы түрде зерттеді. Жиналған археологиялық материалдар Тасмола мәдениетінің өзіндік ерекшеліктерін анықтауға негіз болды. 1966 жылы М.Қ. Қадырбаев «Древняя культура Центрального Казахстана» атты ғылыми еңбекте Тасмола мәдениетінің ескерткіштерін жүйелеп, оны ерте темір дәуіріндегі жеке археологиялық мәдениет ретінде ғылыми тұрғыдан негіздеді. Мәдениет атауы Шідерті өзені бойындағы Тасмола қорымының атымен байланысты қойылды. Бұл оқиға Қазақстан археологиясындағы маңызды ғылыми жаңалықтардың бірі болды.</p>
+      <h3>Ғылыми зерттеулер</h3>
+      <p>Зерттеудің үшінші кезеңі 1970–1999 жылдарды қамтиды. Бұл уақытта Тасмола мәдениетінің таралу аймағын анықтау, оның хронологиялық кезеңдерін нақтылау және басқа археологиялық мәдениеттермен байланысын зерттеу жұмыстары жалғасты. Бұрын белгілі болған қорымдармен қатар жаңа археологиялық ескерткіштер ғылыми айналымға енгізілді. Зерттеушілер жерлеу құрылыстарының түрлерін, қару-жарақтарды, ат әбзелдерін, әшекейлерді және қыш ыдыстарды салыстыра отырып, мәдениеттің даму ерекшеліктерін анықтады. 1994 жылы археолог М.Қ. Хабдулина Солтүстік Қазақстан аумағындағы Көкшетау қыраты мен Есіл өзені бойындағы обаларды зерттеу нәтижесінде Ұлыбай-Тасмола мәдениетін бөліп көрсетті. Ол бұл мәдениетті Тасмола мәдениетінің солтүстік аймақтардағы жалғасы ретінде қарастырды. Осы зерттеулер нәтижесінде Тасмола мәдениетінің географиялық таралуы мен аймақтық ерекшеліктері туралы ғылыми түсінік кеңейді. 
+kk.encyclopedia.kz+1
+
+
+Төртінші кезең 2000 жылдан бүгінгі күнге дейінгі зерттеулерді қамтиды. Бұл кезеңде археологиялық жұмыстар жаңа әдістер мен технологияларды қолдану арқылы жүргізіле бастады. Сарыарқа археологиялық экспедициясының жетекшісі, археолог Ә.З. Бейсенов Орталық Қазақстандағы ерте темір дәуірі ескерткіштерін зерттеуге үлкен үлес қосты. Оның жетекшілігімен Қарқаралы өңірінде Едірей, Керегетас, Сарыбұйрат және Қызылсүйір сияқты 20-дан астам ежелгі қоныс анықталды. Сонымен қатар М.Қ. Хабдулина жетекшілік еткен Есіл археологиялық экспедициясы Сілеті өзені маңынан Тасқора-1 және Тасқора-2 қоныстарын ашты. Бұл жаңалықтар Тасмола мәдениетін тек жерлеу ескерткіштері арқылы ғана емес, ежелгі тұрғындардың тұрақтары мен шаруашылық орындары негізінде де зерттеуге мүмкіндік берді. Бұрын зерттеулердің негізгі бөлігі обалар мен жерлеу құрылыстарына бағытталса, жаңа кезеңде қоныстар, кен орындары, петроглифтер және табиғи ландшафт ерекшеліктері де зерттеу нысанына айналды.</p>
+      
+<div class="modal-note">
+  <h3>Негізгі зерттеушілер</h3>
+  <p>
+    Тасмола мәдениетін зерттеген ғалымдар және
+    олардың археология ғылымына қосқан үлестері.
+  </p>
+
+  <div class="table-scroll">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Ғалым</th>
+          <th>Зерттеуге қосқан үлесі</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>Ә.Х. Марғұлан</td>
+          <td>
+            Орталық Қазақстан археологиялық
+            экспедициясын ұйымдастырып,
+            ерте темір дәуірі ескерткіштерін
+            зерттеуге жол ашты.
+          </td>
+        </tr>
+
+        <tr>
+          <td>02</td>
+          <td>М.Қ. Қадырбаев</td>
+          <td>
+            Тасмола мәдениетін жеке
+            археологиялық мәдениет ретінде
+            ғылыми тұрғыдан негіздеді.
+          </td>
+        </tr>
+
+        <tr>
+          <td>03</td>
+          <td>А.М. Оразбаев</td>
+          <td>
+            Орталық Қазақстан археологиялық
+            зерттеулеріне және ғұрыптық
+            ескерткіштерді зерттеуге қатысты.
+          </td>
+        </tr>
+
+        <tr>
+          <td>04</td>
+          <td>М.Қ. Хабдулина</td>
+          <td>
+            Солтүстік Қазақстандағы
+            Ұлыбай-Тасмола ескерткіштерін
+            зерттеді.
+          </td>
+        </tr>
+
+        <tr>
+          <td>05</td>
+          <td>Ә.З. Бейсенов</td>
+          <td>
+            Қазіргі кезеңдегі Сарыарқа
+            археологиялық зерттеулерін жүргізіп,
+            жаңа қоныстар мен жерлеу
+            ескерткіштерін зерттеді.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    `
+  }
+};
+
+const modal = document.getElementById("sectionModal");
+const modalKicker = document.getElementById("modalKicker");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+const closeButton = document.getElementById("modalClose");
+
+function openSection(key, button) {
+  const data = sectionData[key];
+  if (!data) return;
+
+  modalKicker.textContent = data.label;
+  modalTitle.textContent = data.title;
+  modalBody.innerHTML = data.body;
+
+  document.querySelectorAll(".menu-button").forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  closeButton.focus();
+}
+
+function closeSectionModal() {
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+
+document.querySelectorAll(".menu-button").forEach(button => {
+  button.addEventListener("click", () => openSection(button.dataset.section, button));
+});
+
+closeButton.addEventListener("click", closeSectionModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeSectionModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && modal.classList.contains("show")) {
+    closeSectionModal();
+  }
+});
+
+
+/* Тасмола картасының функциялары */
+
+let mapZoom = 1;
+
+const mapDescriptions = {
+  "Қарағанды": "Орталық Қазақстандағы Сарыарқа өңірі. Тасмола мәдениетінің маңызды археологиялық аймағы.",
+  "Павлодар": "Шідерті өзені бойындағы Тасмола, Қарамұрын және Нұрмамбет қорымдарымен белгілі өңір.",
+  "Ақмола": "Сарыарқаның солтүстік бөлігімен байланысты археологиялық ескерткіштер таралған өңір.",
+  "Қарқаралы": "Талды-2 сияқты маңызды археологиялық ескерткіштерімен белгілі өңір."
+};
+
+/* Картадағы батырмалар мен нүктелер */
+
+modal.addEventListener("click", function(event) {
+
+  const zoomButton = event.target.closest("[data-map-zoom]");
+
+  if (zoomButton) {
+    const map = document.getElementById("tasmolaMap");
+    if (!map) return;
+
+    const action = zoomButton.dataset.mapZoom;
+
+    if (action === "in") mapZoom *= 1.15;
+    if (action === "out") mapZoom *= 0.87;
+    if (action === "reset") mapZoom = 1;
+
+    mapZoom = Math.max(0.8, Math.min(2.5, mapZoom));
+
+    map.style.transform = `scale(${mapZoom})`;
+  }
+
+  const point = event.target.closest("[data-map-place]");
+
+  if (point) {
+    const place = point.dataset.mapPlace;
+    const info = document.getElementById("tasmolaInfo");
+
+    if (info) {
+      info.innerHTML = `
+        <strong>${place}</strong>
+        <p>${mapDescriptions[place]}</p>
+      `;
+    }
+  }
+
+});
+
+
+const galleryPhotos = [
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCAJg_6QLeGL9xlvHWbr6tgCezGfzdys9EXpTlvutbXajm3B8uINV2KVY&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTudRfWc2nLnUNYrdY08f9Za8hjEnZqRB6Al8J3sBcN7Gq98q_rrxIk9AU&s",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvnQ68qnI5p0XBo-SDvs_O7cxHDFhBN96aFWiisxR3QA&s",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2TjlPiaRO01zF08ON9Eb98Ug4UGPsBYUJgHK6YIUg0LozEoZIuvmTeh8&s",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmMPMtmxLec-ayzTFJ2qDz_MKKD4Pf0nifr5wdtmNsOw&s=10"
+];
+
+let currentPhoto = 0;
+
+function changePhoto(direction) {
+  currentPhoto += direction;
+
+  if (currentPhoto >= galleryPhotos.length) {
+    currentPhoto = 0;
+  }
+
+  if (currentPhoto < 0) {
+    currentPhoto = galleryPhotos.length - 1;
+  }
+
+  document.getElementById("galleryImage").src =
+    galleryPhotos[currentPhoto];
+
+  document.getElementById("galleryCounter").textContent =
+    `${currentPhoto + 1} / ${galleryPhotos.length}`;
+}
+
+</script>
+</body>
+</html>
